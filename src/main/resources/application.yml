@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: regression-anova-engine
+
+  datasource:
+    url: jdbc:h2:file:./data/regressai;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  ai:
+    openai:
+      # Any OpenAI-compatible provider works here (Groq, OpenRouter, a local
+      # Ollama server, ...) — just override OPENAI_BASE_URL and OPENAI_MODEL
+      # in .env to point at it. Groq: https://api.groq.com/openai
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.2
+
+logging:
+  level:
+    com.regressai: INFO
