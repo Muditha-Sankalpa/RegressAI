@@ -136,6 +136,12 @@ one and drop the noise. `RegressAiApplicationTests` is a pure Spring context
 smoke test — it would have caught the `@Tool`/`Object` bug above at build
 time instead of at first manual run.
 
+## How I used AI tools
+
+- Used Claude Code to scaffold the Spring Boot project, generate boilerplate and draft unit tests.
+- Wrote and verified the core statistics myself (OLS, ANOVA, diagnostics), checking outputs against manual calculations.
+- Rejected or rewrote AI suggestions that were numerically wrong or overcomplicated.
+
 ## Talking points for an interview
 
 - Why simple regression is implemented separately from the matrix solver
